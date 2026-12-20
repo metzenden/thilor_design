@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\OrderResource\Pages;
 use App\Filament\Resources\OrderResource\RelationManagers;
+use App\Filament\Support\TableFilters;
 use App\Models\AdminActivityLog;
 use App\Models\Order;
 use Filament\Forms;
@@ -82,13 +83,14 @@ class OrderResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('order_number')->label('N° commande')->searchable(),
-                Tables\Columns\TextColumn::make('customer_name')->label('Client')->searchable(),
+                Tables\Columns\TextColumn::make('order_number')->label('N° commande')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('customer_name')->label('Client')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('placed_at')->label('Date')->dateTime('d/m/Y H:i')->sortable(),
                 Tables\Columns\TextColumn::make('total')->money('XOF', divideBy: 1)->sortable(),
                 Tables\Columns\TextColumn::make('status')
                     ->label('Statut')
                     ->badge()
+                    ->sortable()
                     ->formatStateUsing(fn (string $state) => match ($state) {
                         'pending' => 'En attente',
                         'processing' => 'En préparation',
@@ -108,6 +110,7 @@ class OrderResource extends Resource
                 Tables\Columns\TextColumn::make('payment.status')
                     ->label('Paiement')
                     ->badge()
+                    ->sortable()
                     ->formatStateUsing(fn (?string $state) => match ($state) {
                         'pending' => 'En attente',
                         'paid' => 'Payé',
@@ -134,6 +137,7 @@ class OrderResource extends Resource
                         'delivered' => 'Livrée',
                         'cancelled' => 'Annulée',
                     ]),
+                TableFilters::dateRange('placed_at', 'Date de commande'),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\ProductResource\Pages;
 use App\Filament\Resources\ProductResource\RelationManagers;
+use App\Filament\Support\TableFilters;
 use App\Models\Product;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -151,13 +152,13 @@ class ProductResource extends Resource
                     ->label('Prix')
                     ->money('XOF', divideBy: 1)
                     ->sortable(),
-                Tables\Columns\TextColumn::make('total_stock')
+                Tables\Columns\TextColumn::make('variants_sum_stock')
                     ->label('Stock')
-                    ->state(fn (Product $record) => $record->variants->sum('stock'))
                     ->badge()
-                    ->color(fn ($state) => $state > 5 ? 'success' : ($state > 0 ? 'warning' : 'danger')),
-                Tables\Columns\IconColumn::make('is_active')->label('Actif')->boolean(),
-                Tables\Columns\IconColumn::make('is_featured')->label('Vedette')->boolean(),
+                    ->sortable()
+                    ->color(fn (?int $state) => $state > 5 ? 'success' : ($state > 0 ? 'warning' : 'danger')),
+                Tables\Columns\IconColumn::make('is_active')->label('Actif')->boolean()->sortable(),
+                Tables\Columns\IconColumn::make('is_featured')->label('Vedette')->boolean()->sortable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime('d/m/Y')
                     ->sortable()
@@ -169,6 +170,7 @@ class ProductResource extends Resource
                     ->relationship('category', 'name'),
                 Tables\Filters\TernaryFilter::make('is_active')->label('Actif'),
                 Tables\Filters\TernaryFilter::make('is_featured')->label('Vedette'),
+                TableFilters::dateRange('created_at', 'Date de création'),
                 Tables\Filters\TrashedFilter::make(),
             ])
             ->actions([
@@ -187,7 +189,8 @@ class ProductResource extends Resource
     {
         return parent::getEloquentQuery()
             ->withoutGlobalScopes([SoftDeletingScope::class])
-            ->with(['category', 'variants']);
+            ->with(['category', 'variants'])
+            ->withSum('variants', 'stock');
     }
 
     public static function getRelations(): array

@@ -45,13 +45,14 @@ class VariantsRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('sku')
             ->columns([
-                Tables\Columns\TextColumn::make('size')->label('Taille'),
-                Tables\Columns\TextColumn::make('color')->label('Couleur'),
-                Tables\Columns\TextColumn::make('sku')->label('SKU')->searchable(),
+                Tables\Columns\TextColumn::make('size')->label('Taille')->sortable(),
+                Tables\Columns\TextColumn::make('color')->label('Couleur')->sortable(),
+                Tables\Columns\TextColumn::make('sku')->label('SKU')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('stock')
+                    ->sortable()
                     ->badge()
                     ->color(fn ($state) => $state > 5 ? 'success' : ($state > 0 ? 'warning' : 'danger')),
-                Tables\Columns\IconColumn::make('is_active')->boolean(),
+                Tables\Columns\IconColumn::make('is_active')->boolean()->sortable(),
             ])
             ->headerActions([
                 Tables\Actions\CreateAction::make(),

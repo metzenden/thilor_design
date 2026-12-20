@@ -17,10 +17,10 @@ class AddressesRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('full_name')
             ->columns([
-                Tables\Columns\TextColumn::make('full_name')->label('Nom'),
-                Tables\Columns\TextColumn::make('phone')->label('Téléphone'),
-                Tables\Columns\TextColumn::make('city')->label('Ville'),
-                Tables\Columns\IconColumn::make('is_default')->label('Défaut')->boolean(),
+                Tables\Columns\TextColumn::make('full_name')->label('Nom')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('phone')->label('Téléphone')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('city')->label('Ville')->searchable()->sortable(),
+                Tables\Columns\IconColumn::make('is_default')->label('Défaut')->boolean()->sortable(),
             ]);
     }
 }

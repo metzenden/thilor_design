@@ -17,10 +17,10 @@ class OrdersRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('order_number')
             ->columns([
-                Tables\Columns\TextColumn::make('order_number')->label('N°'),
-                Tables\Columns\TextColumn::make('status')->badge(),
-                Tables\Columns\TextColumn::make('total')->money('XOF', divideBy: 1),
-                Tables\Columns\TextColumn::make('placed_at')->dateTime('d/m/Y'),
+                Tables\Columns\TextColumn::make('order_number')->label('N°')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('status')->badge()->sortable(),
+                Tables\Columns\TextColumn::make('total')->money('XOF', divideBy: 1)->sortable(),
+                Tables\Columns\TextColumn::make('placed_at')->dateTime('d/m/Y')->sortable(),
             ]);
     }
 }

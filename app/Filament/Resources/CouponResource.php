@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\CouponResource\Pages;
+use App\Filament\Support\TableFilters;
 use App\Models\Coupon;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -55,13 +56,17 @@ class CouponResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('code')->searchable(),
+                Tables\Columns\TextColumn::make('code')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('type')
+                    ->sortable()
                     ->formatStateUsing(fn (string $state) => $state === 'percent' ? '%' : 'FCFA'),
-                Tables\Columns\TextColumn::make('value'),
-                Tables\Columns\TextColumn::make('used_count')->label('Utilisations'),
-                Tables\Columns\TextColumn::make('ends_at')->label('Expire le')->date('d/m/Y'),
-                Tables\Columns\IconColumn::make('is_active')->boolean(),
+                Tables\Columns\TextColumn::make('value')->sortable(),
+                Tables\Columns\TextColumn::make('used_count')->label('Utilisations')->sortable(),
+                Tables\Columns\TextColumn::make('ends_at')->label('Expire le')->date('d/m/Y')->sortable(),
+                Tables\Columns\IconColumn::make('is_active')->boolean()->sortable(),
+            ])
+            ->filters([
+                TableFilters::dateRange('ends_at', "Date d'expiration"),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

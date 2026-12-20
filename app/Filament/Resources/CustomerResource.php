@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\CustomerResource\Pages;
 use App\Filament\Resources\CustomerResource\RelationManagers;
+use App\Filament\Support\TableFilters;
 use App\Models\User;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -48,12 +49,15 @@ class CustomerResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')->label('Nom')->searchable(),
-                Tables\Columns\TextColumn::make('email')->searchable(),
-                Tables\Columns\TextColumn::make('phone')->label('Téléphone'),
-                Tables\Columns\TextColumn::make('orders_count')->label('Commandes'),
-                Tables\Columns\TextColumn::make('created_at')->label('Inscrit le')->date('d/m/Y'),
-                Tables\Columns\IconColumn::make('is_active')->label('Actif')->boolean(),
+                Tables\Columns\TextColumn::make('name')->label('Nom')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('email')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('phone')->label('Téléphone')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('orders_count')->label('Commandes')->sortable(),
+                Tables\Columns\TextColumn::make('created_at')->label('Inscrit le')->date('d/m/Y')->sortable(),
+                Tables\Columns\IconColumn::make('is_active')->label('Actif')->boolean()->sortable(),
+            ])
+            ->filters([
+                TableFilters::dateRange('created_at', 'Date d\'inscription'),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

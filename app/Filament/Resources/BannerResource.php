@@ -54,9 +54,9 @@ class BannerResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('image')->label(''),
-                Tables\Columns\TextColumn::make('title')->label('Titre'),
-                Tables\Columns\TextColumn::make('position_key')->label('Emplacement'),
-                Tables\Columns\IconColumn::make('is_active')->boolean(),
+                Tables\Columns\TextColumn::make('title')->label('Titre')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('position_key')->label('Emplacement')->sortable(),
+                Tables\Columns\IconColumn::make('is_active')->boolean()->sortable(),
             ])
             ->defaultSort('position')
             ->reorderable('position')

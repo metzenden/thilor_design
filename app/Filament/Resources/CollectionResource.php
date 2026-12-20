@@ -60,9 +60,9 @@ class CollectionResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('image')->label(''),
-                Tables\Columns\TextColumn::make('name')->searchable(),
-                Tables\Columns\TextColumn::make('products_count')->counts('products')->label('Produits'),
-                Tables\Columns\IconColumn::make('is_active')->boolean(),
+                Tables\Columns\TextColumn::make('name')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('products_count')->counts('products')->label('Produits')->sortable(),
+                Tables\Columns\IconColumn::make('is_active')->boolean()->sortable(),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

@@ -62,10 +62,10 @@ class AdminResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')->label('Nom')->searchable(),
-                Tables\Columns\TextColumn::make('email')->searchable(),
+                Tables\Columns\TextColumn::make('name')->label('Nom')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('email')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('roles.name')->label('Rôle')->badge(),
-                Tables\Columns\IconColumn::make('is_active')->label('Actif')->boolean(),
+                Tables\Columns\IconColumn::make('is_active')->label('Actif')->boolean()->sortable(),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

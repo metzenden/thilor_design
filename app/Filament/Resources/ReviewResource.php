@@ -43,11 +43,11 @@ class ReviewResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('product.name')->label('Produit')->searchable(),
-                Tables\Columns\TextColumn::make('user.name')->label('Client'),
-                Tables\Columns\TextColumn::make('rating')->label('Note')->formatStateUsing(fn ($state) => str_repeat('★', (int) $state)),
-                Tables\Columns\TextColumn::make('comment')->limit(50),
-                Tables\Columns\IconColumn::make('is_approved')->label('Approuvé')->boolean(),
+                Tables\Columns\TextColumn::make('product.name')->label('Produit')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('user.name')->label('Client')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('rating')->label('Note')->sortable()->formatStateUsing(fn ($state) => str_repeat('★', (int) $state)),
+                Tables\Columns\TextColumn::make('comment')->limit(50)->searchable(),
+                Tables\Columns\IconColumn::make('is_approved')->label('Approuvé')->boolean()->sortable(),
             ])
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_approved')->label('Approuvé'),

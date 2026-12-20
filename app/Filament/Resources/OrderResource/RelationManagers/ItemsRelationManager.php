@@ -17,12 +17,12 @@ class ItemsRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('product_name')
             ->columns([
-                Tables\Columns\TextColumn::make('product_name')->label('Produit'),
-                Tables\Columns\TextColumn::make('variant_label')->label('Variante'),
-                Tables\Columns\TextColumn::make('sku')->label('SKU'),
-                Tables\Columns\TextColumn::make('unit_price')->label('Prix unitaire')->money('XOF', divideBy: 1),
-                Tables\Columns\TextColumn::make('quantity')->label('Qté'),
-                Tables\Columns\TextColumn::make('line_total')->label('Total ligne')->money('XOF', divideBy: 1),
+                Tables\Columns\TextColumn::make('product_name')->label('Produit')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('variant_label')->label('Variante')->sortable(),
+                Tables\Columns\TextColumn::make('sku')->label('SKU')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('unit_price')->label('Prix unitaire')->money('XOF', divideBy: 1)->sortable(),
+                Tables\Columns\TextColumn::make('quantity')->label('Qté')->sortable(),
+                Tables\Columns\TextColumn::make('line_total')->label('Total ligne')->money('XOF', divideBy: 1)->sortable(),
             ]);
     }
 }

@@ -74,9 +74,9 @@ class CategoryResource extends Resource
             ->columns([
                 Tables\Columns\ImageColumn::make('image')->label(''),
                 Tables\Columns\TextColumn::make('name')->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('parent.name')->label('Parent'),
-                Tables\Columns\TextColumn::make('products_count')->counts('products')->label('Produits'),
-                Tables\Columns\IconColumn::make('is_active')->boolean()->label('Actif'),
+                Tables\Columns\TextColumn::make('parent.name')->label('Parent')->sortable(),
+                Tables\Columns\TextColumn::make('products_count')->counts('products')->label('Produits')->sortable(),
+                Tables\Columns\IconColumn::make('is_active')->boolean()->label('Actif')->sortable(),
                 Tables\Columns\TextColumn::make('position')->sortable(),
             ])
             ->defaultSort('position')

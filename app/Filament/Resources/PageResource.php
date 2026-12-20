@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\PageResource\Pages;
+use App\Filament\Support\TableFilters;
 use App\Models\Page;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -55,13 +56,14 @@ class PageResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('title')->label('Titre')->searchable(),
-                Tables\Columns\TextColumn::make('type')->formatStateUsing(fn ($state) => $state === 'page' ? 'Page' : 'Article'),
-                Tables\Columns\IconColumn::make('is_published')->label('Publié')->boolean(),
-                Tables\Columns\TextColumn::make('published_at')->label('Publié le')->date('d/m/Y'),
+                Tables\Columns\TextColumn::make('title')->label('Titre')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('type')->sortable()->formatStateUsing(fn ($state) => $state === 'page' ? 'Page' : 'Article'),
+                Tables\Columns\IconColumn::make('is_published')->label('Publié')->boolean()->sortable(),
+                Tables\Columns\TextColumn::make('published_at')->label('Publié le')->date('d/m/Y')->sortable(),
             ])
             ->filters([
                 Tables\Filters\SelectFilter::make('type')->options(['page' => 'Page', 'article' => 'Article']),
+                TableFilters::dateRange('published_at', 'Date de publication'),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

@@ -41,10 +41,10 @@ class ShippingMethodResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name'),
-                Tables\Columns\TextColumn::make('cost')->money('XOF', divideBy: 1),
-                Tables\Columns\TextColumn::make('delay_label')->label('Délai'),
-                Tables\Columns\IconColumn::make('is_active')->boolean(),
+                Tables\Columns\TextColumn::make('name')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('cost')->money('XOF', divideBy: 1)->sortable(),
+                Tables\Columns\TextColumn::make('delay_label')->label('Délai')->sortable(),
+                Tables\Columns\IconColumn::make('is_active')->boolean()->sortable(),
             ])
             ->defaultSort('position')
             ->reorderable('position')

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\ContactMessageResource\Pages;
+use App\Filament\Support\TableFilters;
 use App\Models\ContactMessage;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -48,15 +49,16 @@ class ContactMessageResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')->label('Nom')->searchable(),
-                Tables\Columns\TextColumn::make('email')->searchable(),
-                Tables\Columns\TextColumn::make('subject')->label('Sujet'),
-                Tables\Columns\TextColumn::make('created_at')->label('Reçu le')->dateTime('d/m/Y H:i'),
-                Tables\Columns\IconColumn::make('is_read')->label('Lu')->boolean(),
+                Tables\Columns\TextColumn::make('name')->label('Nom')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('email')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('subject')->label('Sujet')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('created_at')->label('Reçu le')->dateTime('d/m/Y H:i')->sortable(),
+                Tables\Columns\IconColumn::make('is_read')->label('Lu')->boolean()->sortable(),
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_read')->label('Lu'),
+                TableFilters::dateRange('created_at', 'Date de réception'),
             ])
             ->actions([
                 Tables\Actions\ViewAction::make()

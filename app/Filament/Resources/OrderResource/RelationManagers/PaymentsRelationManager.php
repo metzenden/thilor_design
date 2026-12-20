@@ -45,6 +45,7 @@ class PaymentsRelationManager extends RelationManager
             ->recordTitleAttribute('method')
             ->columns([
                 Tables\Columns\TextColumn::make('method')
+                    ->sortable()
                     ->formatStateUsing(fn (string $state) => match ($state) {
                         'cash_on_delivery' => 'Paiement à la livraison',
                         'card' => 'Carte bancaire',
@@ -52,9 +53,9 @@ class PaymentsRelationManager extends RelationManager
                         'orange_money' => 'Orange Money',
                         default => $state,
                     }),
-                Tables\Columns\TextColumn::make('status')->badge(),
-                Tables\Columns\TextColumn::make('amount')->money('XOF', divideBy: 1),
-                Tables\Columns\TextColumn::make('paid_at')->dateTime('d/m/Y H:i'),
+                Tables\Columns\TextColumn::make('status')->badge()->sortable(),
+                Tables\Columns\TextColumn::make('amount')->money('XOF', divideBy: 1)->sortable(),
+                Tables\Columns\TextColumn::make('paid_at')->dateTime('d/m/Y H:i')->sortable(),
             ])
             ->headerActions([
                 Tables\Actions\CreateAction::make(),

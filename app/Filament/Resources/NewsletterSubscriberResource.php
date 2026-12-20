@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\NewsletterSubscriberResource\Pages;
+use App\Filament\Support\TableFilters;
 use App\Models\NewsletterSubscriber;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -37,9 +38,12 @@ class NewsletterSubscriberResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('email')->searchable(),
-                Tables\Columns\TextColumn::make('subscribed_at')->label('Inscrit le')->date('d/m/Y'),
-                Tables\Columns\IconColumn::make('is_active')->boolean(),
+                Tables\Columns\TextColumn::make('email')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('subscribed_at')->label('Inscrit le')->date('d/m/Y')->sortable(),
+                Tables\Columns\IconColumn::make('is_active')->boolean()->sortable(),
+            ])
+            ->filters([
+                TableFilters::dateRange('subscribed_at', "Date d'inscription"),
             ])
             ->actions([
                 Tables\Actions\DeleteAction::make(),
