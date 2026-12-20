@@ -26,6 +26,13 @@ composer install --no-dev --optimize-autoloader --no-interaction
 echo "==> npm install"
 npm install
 
+# npm bloque par sécurité les scripts d'installation natifs (ex. esbuild,
+# utilisé par Vite) tant qu'ils ne sont pas explicitement approuvés — sans
+# ça, le binaire esbuild n'est pas correctement installé et "npm run build"
+# échoue avec une erreur de permission. "|| true" : ne bloque pas si déjà
+# approuvé ou si la commande n'existe pas sur une version de npm plus ancienne.
+npm install-scripts approve esbuild 2>/dev/null || true
+
 echo "==> npm run build"
 npm run build
 
@@ -34,6 +41,13 @@ php artisan migrate --force
 
 echo "==> vidage des caches"
 php artisan optimize:clear
+
+# Si ce script est lancé en root (ex. via "sudo -i"), les fichiers récupérés/
+# générés (git, composer, npm) lui appartiennent au lieu de www-data, ce qui
+# peut empêcher PHP-FPM d'écrire dans storage/ ensuite. On remet toujours les
+# bonnes permissions, que le script tourne en root ou non.
+echo "==> permissions (www-data)"
+sudo chown -R www-data:www-data "$PROJECT_DIR"
 
 echo "==> redémarrage de PHP-FPM"
 sudo systemctl restart "$PHP_FPM_SERVICE"
