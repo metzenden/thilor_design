@@ -27,6 +27,10 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            // Mode SPA de Filament : navigue entre les pages du back-office via
+            // Livewire (wire:navigate) au lieu d'un rechargement complet à
+            // chaque clic sur un lien du menu.
+            ->spa()
             ->colors([
                 'primary' => Color::Amber,
             ])
