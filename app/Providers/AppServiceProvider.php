@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -38,6 +39,13 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
         }
+
+        // Turbo (voir resources/js/app.js) compare ces balises entre deux
+        // navigations : si leur contenu change (nouveau déploiement avec un
+        // hash d'asset différent), il force un rechargement complet de la
+        // page au lieu d'injecter un bundle JS/CSS périmé.
+        Vite::useScriptTagAttributes(['data-turbo-track' => 'reload']);
+        Vite::useStyleTagAttributes(['data-turbo-track' => 'reload']);
 
         // Fusionne le panier "invité" (session) dans le panier du client à la connexion.
         // Le jeton est lu AVANT tout regenerate() de session déclenché par le contrôleur de login.

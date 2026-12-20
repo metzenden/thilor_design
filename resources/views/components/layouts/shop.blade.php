@@ -4,6 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @auth
+        {{-- Empêche Turbo de garder en cache une page personnelle (compte, panier...) :
+             sans ça, un "retour arrière" après déconnexion pourrait furtivement
+             réafficher une page de l'utilisateur précédent sur un poste partagé. --}}
+        <meta name="turbo-cache-control" content="no-cache">
+    @endauth
 
     <title>{{ $title ?? \App\Models\Setting::get('seo_default_title', 'THILOR DESIGN') }}</title>
     <meta name="description" content="{{ $metaDescription ?? \App\Models\Setting::get('seo_default_description') }}">
