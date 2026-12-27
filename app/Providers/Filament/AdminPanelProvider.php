@@ -10,7 +10,6 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
-use Filament\Widgets;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -39,11 +38,13 @@ class AdminPanelProvider extends PanelProvider
             ->pages([
                 Dashboard::class,
             ])
+            // Les widgets du tableau de bord (statistiques, courbe, tableaux)
+            // sont déjà découverts automatiquement depuis app/Filament/Widgets.
+            // Les widgets par défaut de Filament (bloc "Bonjour" avec le nom
+            // de l'utilisateur, bloc "filament vX.X / Documentation / GitHub")
+            // sont volontairement exclus — ce sont des widgets de démo, pas
+            // adaptés à un tableau de bord de production.
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
-            ->widgets([
-                Widgets\AccountWidget::class,
-                Widgets\FilamentInfoWidget::class,
-            ])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
