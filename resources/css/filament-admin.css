@@ -1,0 +1,60 @@
+/*
+ * Habillage du back-office Filament aux couleurs et typographies de la
+ * charte THILOR DESIGN. Chargé après le CSS natif de Filament (voir
+ * AdminPanelProvider::panel() -> renderHook STYLES_AFTER) : les règles
+ * ci-dessous ciblent les classes stables de Filament pour les surcharger,
+ * sans toucher au cœur du framework.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Merriweather+Sans:wght@400;500;600&display=swap');
+
+.fi-panel-admin {
+    --font-family: 'Merriweather Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Fond général : crème de la charte, à la place du gris par défaut de Filament. */
+.fi-panel-admin.fi-body {
+    background-color: #F4F0E8;
+}
+
+/* Titres de page ("Tableau de bord", "Produits", noms de ressource...) en
+   Montserrat, cohérent avec la boutique publique. */
+.fi-panel-admin .fi-header-heading,
+.fi-panel-admin .fi-sidebar-group-label,
+.fi-panel-admin .fi-modal-heading {
+    font-family: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+}
+
+.fi-panel-admin .fi-header-heading {
+    font-weight: 700;
+    color: #101C2C;
+}
+
+/* Barre latérale : fond blanc net (au lieu du gris clair par défaut), pour
+   se détacher du fond crème du contenu — c'est l'élément le plus affirmé
+   du nouvel habillage. */
+.fi-panel-admin .fi-sidebar,
+.fi-panel-admin .fi-sidebar-header,
+.fi-panel-admin .fi-topbar {
+    background-color: #FFFFFF;
+}
+
+.fi-panel-admin .fi-sidebar-header {
+    border-bottom: 1px solid rgba(16, 28, 44, 0.08);
+}
+
+/* Élément de navigation actif : liseré chocolat au lieu du simple fond gris
+   par défaut — repère visuel net et cohérent avec l'accent de la boutique. */
+.fi-panel-admin .fi-sidebar-item.fi-active > .fi-sidebar-item-button {
+    background-color: rgba(58, 42, 34, 0.08);
+    box-shadow: inset 3px 0 0 0 #3A2A22;
+}
+
+/* Cartes et sections : bordure fine plutôt que l'ombre grise uniforme par
+   défaut, plus sobre et plus proche de l'identité "maison" de la marque. */
+.fi-panel-admin .fi-section,
+.fi-panel-admin .fi-ta-ctn,
+.fi-panel-admin .fi-wi-stats-overview-stat {
+    box-shadow: none;
+    border: 1px solid rgba(16, 28, 44, 0.08);
+}
