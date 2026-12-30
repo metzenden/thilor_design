@@ -58,3 +58,44 @@
     box-shadow: none;
     border: 1px solid rgba(16, 28, 44, 0.08);
 }
+
+/*
+ * Mode sombre : bleu nuit de la charte (#101C2C) comme fond, au lieu du gris
+ * par défaut de Filament — une vraie couleur de marque, pas un gris neutre
+ * générique.
+ */
+.dark .fi-panel-admin.fi-body {
+    background-color: #101C2C;
+}
+
+.dark .fi-panel-admin .fi-header-heading {
+    color: #F4F0E8;
+}
+
+.dark .fi-panel-admin .fi-sidebar,
+.dark .fi-panel-admin .fi-sidebar-header,
+.dark .fi-panel-admin .fi-topbar {
+    background-color: #101C2C;
+}
+
+.dark .fi-panel-admin .fi-sidebar-header {
+    border-bottom: 1px solid rgba(244, 240, 232, 0.1);
+}
+
+.dark .fi-panel-admin .fi-sidebar-group-label {
+    color: #D8C7AD;
+}
+
+/* Élément de navigation actif : liseré sable (le chocolat, trop sombre,
+   se distinguerait mal sur le fond bleu nuit). */
+.dark .fi-panel-admin .fi-sidebar-item.fi-active > .fi-sidebar-item-button {
+    background-color: rgba(216, 199, 173, 0.12);
+    box-shadow: inset 3px 0 0 0 #D8C7AD;
+}
+
+.dark .fi-panel-admin .fi-section,
+.dark .fi-panel-admin .fi-ta-ctn,
+.dark .fi-panel-admin .fi-wi-stats-overview-stat {
+    background-color: #17263A;
+    border: 1px solid rgba(244, 240, 232, 0.08);
+}

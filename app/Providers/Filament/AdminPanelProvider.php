@@ -37,11 +37,16 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::hex('#3A2A22'),
             ])
-            // Pas de thème sombre : la charte ne définit pas de variante
-            // sombre, et un mode à moitié habillé serait pire que son absence.
-            ->darkMode(false)
+            ->darkMode()
             ->brandLogo(fn () => asset('images/brand/thilor-design-navy.png'))
             ->brandLogoHeight('2rem')
+            // Le logo fourni est en encre foncée, illisible sur fond sombre —
+            // en mode sombre, le nom de la marque s'affiche en texte clair
+            // plutôt que d'utiliser un fichier logo recréé pour l'occasion.
+            ->darkModeBrandLogo(fn () => new \Illuminate\Support\HtmlString(
+                '<span style="font-family:Montserrat,ui-sans-serif,sans-serif;font-weight:700;'
+                .'font-size:1.125rem;letter-spacing:0.02em;color:#F4F0E8;">THILOR DESIGN</span>'
+            ))
             ->renderHook(
                 PanelsRenderHook::STYLES_AFTER,
                 fn (): string => view('filament.render-hooks.admin-theme-styles')->render(),
