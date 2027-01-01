@@ -6,21 +6,15 @@
 #   bash /var/www/thilor-design/thilor_design/deploy.sh
 #
 # Récupère le dernier code depuis GitHub, réinstalle les dépendances si besoin,
-# reconstruit les assets front-end, vide les caches et relance le serveur.
+# reconstruit les assets front-end, vide les caches et relance PHP-FPM.
 #
-# NOTE — architecture actuelle de ce VPS de recette : le site est servi
-# directement par le serveur de développement intégré de PHP
-# (`php artisan serve`), PAS par Nginx + PHP-FPM comme prévu dans
-# docs/DEPLOIEMENT_UBUNTU_NGINX.md. Ce n'est pas adapté à une vraie mise en
-# production (pas de redémarrage automatique en cas de crash/reboot, un seul
-# process). À remplacer par le vrai Nginx + PHP-FPM documenté dès que
-# possible.
+# Site servi en production par Nginx + PHP-FPM (php8.4-fpm) sur
+# https://thilordesign.com — voir /etc/nginx/sites-available/thilordesign.com.
 
 set -euo pipefail
 
 PROJECT_DIR="/var/www/thilor-design/thilor_design"
-APP_PORT=5000
-SERVE_LOG="/var/log/thilor-design-serve.log"
+PHP_FPM_SERVICE="php8.4-fpm"
 
 echo "==> Déploiement THILOR DESIGN — $(date '+%Y-%m-%d %H:%M:%S')"
 
@@ -51,10 +45,13 @@ php artisan migrate --force
 echo "==> vidage des caches"
 php artisan optimize:clear
 
-echo "==> redémarrage du serveur applicatif (port $APP_PORT)"
-fuser -k "${APP_PORT}/tcp" 2>/dev/null || true
-sleep 1
-nohup php artisan serve --host=0.0.0.0 --port="$APP_PORT" > "$SERVE_LOG" 2>&1 &
-disown
+# Si ce script est lancé en root (ex. via "sudo -i"), les fichiers récupérés/
+# générés (git, composer, npm) lui appartiennent au lieu de www-data, ce qui
+# peut empêcher PHP-FPM d'écrire dans storage/ ensuite.
+echo "==> permissions (www-data)"
+sudo chown -R www-data:www-data "$PROJECT_DIR"
 
-echo "==> Terminé. Site : http://51.91.58.139:${APP_PORT}"
+echo "==> redémarrage de PHP-FPM"
+sudo systemctl restart "$PHP_FPM_SERVICE"
+
+echo "==> Terminé. Site : https://thilordesign.com"
